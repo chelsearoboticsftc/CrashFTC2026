@@ -16,6 +16,8 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterPollen;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeB;
+import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
+import org.firstinspires.ftc.teamcode.Subsystems.ShooterConstantNectar;
 
 @TeleOp(name = "PFC Drive")
 public class PedroFieldCentricDrive extends OpMode {
@@ -117,22 +119,33 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.dpad_up) {
             ShooterPollenFly.setHoodPose(0.8);
         }
+        if (gamepad2.leftTriggerWasPressed()) {
+            ShooterNectarFly.setMotorVelocity(1475);
+        }
+        if (gamepad2.leftTriggerWasReleased()) {
+            ShooterNectarFly.setMotorVelocity(800);
+        }
 
-
-        if (gamepad2.rightTriggerWasPressed()) {
+        if (gamepad2.rightBumperWasPressed()) {
             ShooterPollenFly.setGatePollenPos(0.5);
         }
 
-        if (gamepad2.rightTriggerWasReleased()) {
+        if (gamepad2.rightBumperWasReleased()) {
             ShooterPollenFly.setGatePollenPos(0.8);
         }
 
-        if (gamepad2.leftTriggerWasPressed()) {
+        if (gamepad2.rightTriggerWasPressed()) {
             ShooterPollenFly.setMotorVelocity(1475);
         }
 
-        if (gamepad2.leftTriggerWasReleased()) {
+        if (gamepad2.rightTriggerWasReleased()) {
             ShooterPollenFly.setMotorVelocity(800);
+        }
+        if (gamepad2.leftBumperWasPressed()) {
+            ShooterNectarFly.setGateNectarPos(0.5);
+        }
+        if (gamepad2.leftBumperWasReleased()) {
+            ShooterNectarFly.setGateNectarPos(0.8);
         }
 
 
