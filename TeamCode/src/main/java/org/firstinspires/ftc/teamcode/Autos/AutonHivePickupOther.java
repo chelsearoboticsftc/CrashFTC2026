@@ -33,17 +33,16 @@ public class AutonHivePickupOther extends OpMode {
 
 
 
-    private final Pose start = poseFactory.of(57.7855, 7.8884, 270);
-    private final Pose path1 = poseFactory.of(57.7855, 20.0422, 180);
-    private final Pose point2Start = poseFactory.of(57.7855, 20.0422, 180);
-    private final Pose point2 = poseFactory.of(18.5896, 10.1231, 180);
-    private final Pose point3Start = poseFactory.of(18.5896, 10.1231, 180);
-    private final Pose point3 = poseFactory.of(9.6629, 5.4706, 180);
-    private final Pose point4Start = poseFactory.of(9.6629, 5.4706, 180);
-    private final Pose point4 = poseFactory.of(57.7855, 7.8884, 90);
-    private final Pose point5Start = poseFactory.of(57.7855, 7.8884, 90);
-    private final Pose point5 = poseFactory.of(12.9338, 118.5979, 180);
-    private final Pose point5Control1 = poseFactory.of(8.6998, 51.6232, 0);
+
+    private final Pose start = poseFactory.of(56, 8, 270);
+    private final Pose path1 = poseFactory.of(9.4657, 23.1668, 90);
+    private final Pose point2Start = poseFactory.of(9.4657, 23.1668, 90);
+    private final Pose point2 = poseFactory.of(9.4489, 10.7663, 90);
+    private final Pose point3Start = poseFactory.of(9.4489, 10.7663, 90);
+    private final Pose point3 = poseFactory.of(56.0793, 8.4675, 270);
+    private final Pose point4Start = poseFactory.of(56.0793, 8.4675, 270);
+    private final Pose point4 = poseFactory.of(10.4547, 117.0143, 0);
+    private final Pose point4Control1 = poseFactory.of(4.3521, 34.3149, 0);
 
 //    private ShooterPollen ShooterPollenFly;
 
@@ -75,11 +74,9 @@ public class AutonHivePickupOther extends OpMode {
                 follow(follower, path1() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
                 follow(follower, path2() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
                 follow(follower, path3() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
-                follow(follower, path4() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
-                follow(follower, path5() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))));
-
-
+                follow(follower, path4() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))));
     }
+
 
 
     public Path path1() {
@@ -95,11 +92,7 @@ public class AutonHivePickupOther extends OpMode {
     }
 
     public Path path4() {
-        return Paths.line(point4Start, point4).linear(point4Start, point4);
-    }
-
-    public Path path5() {
-        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
+        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
     }
 
 
