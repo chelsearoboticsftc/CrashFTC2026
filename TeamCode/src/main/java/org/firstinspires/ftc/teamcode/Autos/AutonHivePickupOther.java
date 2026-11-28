@@ -67,15 +67,15 @@ public class AutonHivePickupOther extends OpMode {
 //                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
 //                waitMs(1500),
 //                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-////                waitMs (1000),
+//              waitMs (1000),
 //                instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
 //                instant (() -> intakeb.setMotorPower(0)),
 //                waitMs(3000),
-                follow(follower, path1()),
-                follow(follower, path2()),
-                follow(follower, path3()),
-                follow(follower, path4()),
-                follow(follower, path5()));
+                follow(follower, path1() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
+                follow(follower, path2() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
+                follow(follower, path3() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
+                follow(follower, path4() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))),
+                follow(follower, path5() .with(PedroConstants.foresightConfig.maxPathSpeed.at(0.6))));
 
 
     }
