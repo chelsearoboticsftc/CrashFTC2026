@@ -52,7 +52,7 @@ public class PedroConstants {
                 c.coast.set(Controller.proportionalFeedforward(	0.013108795142731714));
                 c.brake.set(Controller.proportionalFeedforward(	0.011142475871321957));
 
-                c.headingFeedback.set(Controller.proportional(2.5)); //5.137042529546562
+                c.headingFeedback.set(Controller.proportional(2.5)); //5.137042529546562 originally, keep at 2.5!!
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04628569303744622, 0.006785614491121704));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.11386631667873357, 0.05675201174714482));
@@ -62,7 +62,7 @@ public class PedroConstants {
                 c.maxAchievableStrafeVelocity.set(60.59872979971488);
                 c.naturalForwardDeceleration.set(38.56900924679771);
                 c.naturalStrafeDeceleration.set(71.800739131792);
-                c.headingDriveRatio.set(0.7);
+               // c.headingDriveRatio.set(0.7);
 
             }
     );
