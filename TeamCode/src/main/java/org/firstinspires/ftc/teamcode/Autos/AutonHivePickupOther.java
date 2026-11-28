@@ -35,15 +35,14 @@ public class AutonHivePickupOther extends OpMode {
     private final Pose start = poseFactory.of(57.7855, 7.8884, 270);
     private final Pose path1 = poseFactory.of(57.7855, 20.0422, 180);
     private final Pose point2Start = poseFactory.of(57.7855, 20.0422, 180);
-    private final Pose point2 = poseFactory.of(17.3102, 10.2511, 180);
-    private final Pose point2Control1 = poseFactory.of(46.7575, 10.7687, 0);
-    private final Pose point3Start = poseFactory.of(17.3102, 10.2511, 180);
+    private final Pose point2 = poseFactory.of(18.5896, 10.1231, 180);
+    private final Pose point3Start = poseFactory.of(18.5896, 10.1231, 180);
     private final Pose point3 = poseFactory.of(11.1136, 8.1489, 180);
     private final Pose point4Start = poseFactory.of(11.1136, 8.1489, 180);
-    private final Pose point4 = poseFactory.of(59.4483, 129.2195, 90);
-    private final Pose point4Control1 = poseFactory.of(28.233, 112.43, 0);
-    private final Pose point5Start = poseFactory.of(59.4483, 129.2195, 90);
-    private final Pose point5 = poseFactory.of(17.0278, 118.9818, 180);
+    private final Pose point4 = poseFactory.of(57.913, 9.0853, 90);
+    private final Pose point5Start = poseFactory.of(57.913, 9.0853, 90);
+    private final Pose point5 = poseFactory.of(12.9338, 118.5979, 180);
+    private final Pose point5Control1 = poseFactory.of(8.6998, 51.6232, 0);
 
 //    private ShooterPollen ShooterPollenFly;
 
@@ -87,7 +86,7 @@ public class AutonHivePickupOther extends OpMode {
     }
 
     public Path path2() {
-        return Paths.curve(point2Start, point2Control1, point2).linear(point2Start, point2);
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
     }
 
     public Path path3() {
@@ -95,11 +94,11 @@ public class AutonHivePickupOther extends OpMode {
     }
 
     public Path path4() {
-        return Paths.curve(point4Start, point4Control1, point4).linear(point4Start, point4);
+        return Paths.line(point4Start, point4).linear(point4Start, point4);
     }
 
     public Path path5() {
-        return Paths.line(point5Start, point5).linear(point5Start, point5);
+        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
     }
 
 
