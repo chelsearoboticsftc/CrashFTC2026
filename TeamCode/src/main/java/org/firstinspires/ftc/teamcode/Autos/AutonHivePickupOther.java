@@ -32,15 +32,16 @@ public class AutonHivePickupOther extends OpMode {
 
 
 
+
     private final Pose start = poseFactory.of(57.7855, 7.8884, 270);
     private final Pose path1 = poseFactory.of(57.7855, 20.0422, 180);
     private final Pose point2Start = poseFactory.of(57.7855, 20.0422, 180);
     private final Pose point2 = poseFactory.of(18.5896, 10.1231, 180);
     private final Pose point3Start = poseFactory.of(18.5896, 10.1231, 180);
-    private final Pose point3 = poseFactory.of(11.1136, 8.1489, 180);
-    private final Pose point4Start = poseFactory.of(11.1136, 8.1489, 180);
-    private final Pose point4 = poseFactory.of(57.913, 9.0853, 90);
-    private final Pose point5Start = poseFactory.of(57.913, 9.0853, 90);
+    private final Pose point3 = poseFactory.of(9.6629, 5.4706, 180);
+    private final Pose point4Start = poseFactory.of(9.6629, 5.4706, 180);
+    private final Pose point4 = poseFactory.of(57.7855, 7.8884, 90);
+    private final Pose point5Start = poseFactory.of(57.7855, 7.8884, 90);
     private final Pose point5 = poseFactory.of(12.9338, 118.5979, 180);
     private final Pose point5Control1 = poseFactory.of(8.6998, 51.6232, 0);
 
