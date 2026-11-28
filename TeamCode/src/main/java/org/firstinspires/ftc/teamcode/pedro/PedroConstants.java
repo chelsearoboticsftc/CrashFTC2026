@@ -45,8 +45,8 @@ public class PedroConstants {
                 Controller primaryTranslationalLateral = Controller.proportional(0.5944192169218646);
                 Controller secondaryTranslationalLateral = Controller.proportional(0.21962101741196254);
 
-                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
-                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2, primaryTranslationalLateral));
 
 
                 c.coast.set(Controller.proportionalFeedforward(	0.013108795142731714));
