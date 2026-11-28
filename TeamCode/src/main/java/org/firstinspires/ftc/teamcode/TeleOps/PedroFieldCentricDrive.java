@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterPollen;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeB;
-import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
+//import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterConstantNectar;
 
 @TeleOp(name = "PFC Drive")
@@ -24,11 +24,10 @@ public class PedroFieldCentricDrive extends OpMode {
 
     private Intake intake;
     private IntakeB intakeb;
-    private ShooterNectar Flywheel;
+
     private ShooterNectar ShooterNectarFly;
-    private ShooterNectar GateNectar;
+
     private ShooterPollen ShooterPollenFly;
-    private ShooterPollen Hood;
     private boolean intakedB;
 
     double GatePollenPos;
@@ -52,6 +51,8 @@ public class PedroFieldCentricDrive extends OpMode {
         intakeb = new IntakeB(hardwareMap);
         ShooterPollenFly = new ShooterPollen(hardwareMap);
         ShooterPollenFly.setGatePollenPos(0.8);
+        ShooterNectarFly = new ShooterNectar(hardwareMap);
+        ShooterNectarFly.setGateNectarPos(0.8);
     }
 
     @Override
