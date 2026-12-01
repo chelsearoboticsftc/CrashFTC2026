@@ -37,18 +37,20 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
 
 
 
-    private final Pose start = poseFactory.of(56, 9, 270);
-    private final Pose path1 = poseFactory.of(6.0063, 23.2784, 270);
-    private final Pose point2Start = poseFactory.of(6.0063, 23.2784, 270);
-    private final Pose point2 = poseFactory.of(5.8779, 11.9938, 270);
-    private final Pose point3Start = poseFactory.of(5.8779, 11.9938, 270);
-    private final Pose point3 = poseFactory.of(56.3024, 9.2487, 270);
-    private final Pose point4Start = poseFactory.of(56.3024, 9.2487, 270);
-    private final Pose point4 = poseFactory.of(58.7745, 131.1866, 270);
-    private final Pose point5Start = poseFactory.of(58.7745, 131.1866, 270);
-    private final Pose point5 = poseFactory.of(58.77, 131.19, 90);
-    private final Pose point6 = poseFactory.of(10.3209, 119.9028, -41.784);
-    private final Pose point6Control1 = poseFactory.of(43.4097, 90.3346, 0);
+
+
+
+    private final Pose start = poseFactory.of(59.7942, 8.7768, 270);
+    private final Pose path1 = poseFactory.of(6.6759, 23.1668, 270);
+    private final Pose point2Start = poseFactory.of(6.6759, 23.1668, 270);
+    private final Pose point2 = poseFactory.of(6.6591, 11.1011, 270);
+    private final Pose point3Start = poseFactory.of(6.6591, 11.1011, 270);
+    private final Pose point3 = poseFactory.of(67.4618, 7.1284, 270);
+    private final Pose point4Start = poseFactory.of(67.4618, 7.1284, 270);
+    private final Pose point4 = poseFactory.of(63.6537, 133.8378, 90);
+    private final Pose point5Start = poseFactory.of(63.6537, 133.8378, 90);
+    private final Pose point5 = poseFactory.of(10.3209, 120.0308, 90);
+    private final Pose point5Control1 = poseFactory.of(43.4097, 90.3346, 0);
 
 
 //    private ShooterPollen ShooterPollenFly;
@@ -76,7 +78,6 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
                 waitMs(1500),
                 follow(follower, path3()),
                 follow(follower, path4()),
-                follow(follower, path5()),
                 instant (() -> Intake.setMotorPower(0)),
                 instant (() -> ShooterPollenFly.setMotorVelocity(1475)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
@@ -89,8 +90,9 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
                 instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
                 instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
                 instant (() -> intakeb.setMotorPower(0)),
-                follow(follower, path6()));
+                follow(follower, path5()));
     }
+
 
 
 
@@ -112,11 +114,7 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
     }
 
     public Path path5() {
-        return Paths.line(point5Start, point5).linear(point5Start, point5);
-    }
-
-    public Path path6() {
-        return Paths.curve(point5, point6Control1, point6).reverseTangent();
+        return Paths.curve(point5Start, point5Control1, point5).linear(point5Start, point5);
     }
 
 

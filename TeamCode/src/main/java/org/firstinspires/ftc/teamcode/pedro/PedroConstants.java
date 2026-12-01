@@ -30,7 +30,7 @@ public class PedroConstants {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
       //Program
-        c.xPodOffset.set(-6.25);
+        c.xPodOffset.set(6.25);
         c.yPodOffset.set(-7.0);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
