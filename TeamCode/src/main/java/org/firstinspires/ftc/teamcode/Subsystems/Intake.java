@@ -4,6 +4,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.IntakeConstants;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Intake {
 
@@ -12,10 +13,12 @@ public class Intake {
     //Example declare a DcMotorEx object as part of this class called 'motorName'
     DcMotorEx Intake;
     DcMotorEx IntakeB;
+    Servo IntakeControl;
 
     //Declare any other global variables for this class here
     private int motorSetPosition = 0;
     private double motorPower = 0;
+    private double ServoControlPos = 0;
 
     public Intake(HardwareMap hardwareMap){
         //Constructor for the SampleSubsystem class.  This code is called everytime you create
@@ -30,6 +33,7 @@ public class Intake {
         //Example code defining a DcMotor object to a motor in the config called "motorName"
         this.Intake = hardwareMap.get(DcMotorEx.class,"Intake");
         this.IntakeB = hardwareMap.get(DcMotorEx.class,"IntakeB");
+        this.IntakeControl = hardwareMap.get(Servo.class, "IntakeControl");
 
 
         //This defines the behavior at zero power (brake or coast)
@@ -98,6 +102,11 @@ public class Intake {
         Intake.setPower(power);
     }
 
+    public void IntakeControl(double pos) {
+        IntakeControl.setPosition(pos);
+        ServoControlPos = pos;
+    }
+
     //Use convention "get<Parameter>" to name methods which return something
     //Example return motorName position
     public int getMotorPosition(){
@@ -107,6 +116,7 @@ public class Intake {
     public int getMotorTargetPosition(){
         return Intake.getTargetPosition();
     }
+
 
     public double getMotorPower(){
         return motorPower;

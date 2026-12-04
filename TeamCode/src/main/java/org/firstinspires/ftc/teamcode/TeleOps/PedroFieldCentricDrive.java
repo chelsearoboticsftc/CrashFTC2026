@@ -12,7 +12,7 @@ import static com.pedropathing.ivy.commands.Commands.waitMs;
 import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterConstantNectar;
-import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
+//import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterNectar;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterPollen;
@@ -33,6 +33,7 @@ public class PedroFieldCentricDrive extends OpMode {
     private boolean intakedB;
 
     double GatePollenPos;
+    double IntakeControlPos;
     double HoodPos;
     private Follower follower;
 
@@ -43,6 +44,7 @@ public class PedroFieldCentricDrive extends OpMode {
         follower.update();
         GatePollenPos = 0;
         intakedB = true;
+        IntakeControlPos = 0;
 
     }
 
@@ -52,9 +54,9 @@ public class PedroFieldCentricDrive extends OpMode {
         intake = new Intake(hardwareMap);
         intakeb = new IntakeB(hardwareMap);
         ShooterPollenFly = new ShooterPollen(hardwareMap);
-        ShooterPollenFly.setGatePollenPos(0.8);
+        ShooterPollenFly.setGatePollenPos(0);
         ShooterNectarFly = new ShooterNectar(hardwareMap);
-        ShooterNectarFly.setGateNectarPos(0.8);
+        ShooterNectarFly.setGateNectarPos(0);
     }
 
     @Override
@@ -89,11 +91,13 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.aWasPressed()) {
             intake.setMotorPower(1);
             intakeb.setMotorPower(1);
+            intake.IntakeControl(1);
         }
 
         if (gamepad2.aWasReleased()) {
             intake.setMotorPower(0);
             intakeb.setMotorPower(0);
+            intake.IntakeControl(0);
         }
 
        // takey outy stuff
@@ -101,18 +105,22 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.bWasPressed()) {
             intakeb.setMotorPower(-1);
             intake.setMotorPower(-1);
+            intake.IntakeControl(1);
         }
 
 
         if (gamepad2.bWasReleased()) {
             intakeb.setMotorPower(0);
             intake.setMotorPower(0);
+            intake.IntakeControl(0);
         }
 
         // Shooter stuff
 
         if (gamepad2.backWasPressed()) {
             ShooterPollenFly.setMotorVelocity(0);
+            ShooterNectarFly.setMotorVelocity(0);
+
         }
 
 
@@ -123,32 +131,32 @@ public class PedroFieldCentricDrive extends OpMode {
             ShooterPollenFly.setHoodPose(0.8);
         }
         if (gamepad2.leftTriggerWasPressed()) {
-            ShooterNectarFly.setMotorVelocity(1475);
+            ShooterNectarFly.setMotorVelocity(1375);
         }
         if (gamepad2.leftTriggerWasReleased()) {
             ShooterNectarFly.setMotorVelocity(800);
         }
 
         if (gamepad2.rightBumperWasPressed()) {
-            ShooterPollenFly.setGatePollenPos(0.5);
+            ShooterPollenFly.setGatePollenPos(0.2);
         }
 
         if (gamepad2.rightBumperWasReleased()) {
-            ShooterPollenFly.setGatePollenPos(0.8);
+            ShooterPollenFly.setGatePollenPos(0);
         }
 
         if (gamepad2.rightTriggerWasPressed()) {
-            ShooterPollenFly.setMotorVelocity(1475);
+            ShooterPollenFly.setMotorVelocity(1550);
         }
 
         if (gamepad2.rightTriggerWasReleased()) {
             ShooterPollenFly.setMotorVelocity(800);
         }
         if (gamepad2.leftBumperWasPressed()) {
-            ShooterNectarFly.setGateNectarPos(0.5);
+            ShooterNectarFly.setGateNectarPos(0.2);
         }
         if (gamepad2.leftBumperWasReleased()) {
-            ShooterNectarFly.setGateNectarPos(0.8);
+            ShooterNectarFly.setGateNectarPos(0);
         }
 
 
@@ -162,6 +170,7 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.xWasReleased()) {
             intakeb.setMotorPower(0);
         }
+
 
         }
     }

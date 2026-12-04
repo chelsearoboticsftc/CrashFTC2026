@@ -21,14 +21,14 @@ import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeB;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterPollen;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
-import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
+//import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 
 @Autonomous
 public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
     private ShooterPollen ShooterPollenFly;
     private IntakeB intakeb;
     private Intake Intake;
-    private Limelight limelight;
+//    private Limelight limelight;
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
@@ -134,7 +134,7 @@ public void init() {
     intakeb = new IntakeB(hardwareMap);
     Intake = new Intake(hardwareMap);
     ShooterPollenFly = new ShooterPollen(hardwareMap);
-    limelight = new Limelight(hardwareMap);
+//    limelight = new Limelight(hardwareMap);
 }
 @Override
 public void start() {
