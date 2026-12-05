@@ -112,7 +112,7 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.bWasReleased()) {
             intakeb.setMotorPower(0);
             intake.setMotorPower(0);
-            intake.IntakeControl(0);
+            intake.IntakeControl(.8);
         }
 
         // Shooter stuff

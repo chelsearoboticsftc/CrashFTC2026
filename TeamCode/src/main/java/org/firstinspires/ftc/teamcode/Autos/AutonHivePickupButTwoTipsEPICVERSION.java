@@ -47,12 +47,13 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
     private final Pose point2Start = poseFactory.of(6.6759, 23.1668, 270);
     private final Pose point2 = poseFactory.of(6.6591, 11.1011, 270);
     private final Pose point3Start = poseFactory.of(6.6591, 11.1011, 270);
-    private final Pose point3 = poseFactory.of(67.4618, 7.1284, 270);
-    private final Pose point4Start = poseFactory.of(67.4618, 7.1284, 270);
+    private final Pose point3 = poseFactory.of(63.2398, 7.3843, 270);
+    private final Pose point4Start = poseFactory.of(63.2398, 7.3843, 270);
     private final Pose point4 = poseFactory.of(63.6537, 133.8378, 90);
     private final Pose point5Start = poseFactory.of(63.6537, 133.8378, 90);
     private final Pose point5 = poseFactory.of(10.3209, 120.0308, 90);
     private final Pose point5Control1 = poseFactory.of(43.4097, 90.3346, 0);
+
 
 
 //    private ShooterPollen ShooterPollenFly;
@@ -61,16 +62,17 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
     public Command autoRoutine() {
 
         return sequential(
-                instant (() -> ShooterPollenFly.setMotorVelocity(1475)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1650)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
-                waitMs(1000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(2000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
+                waitMs(1000),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0.2)), // openy open gatey gate
+                instant (() -> intakeb.setMotorPower(1)),
                 waitMs(5000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                instant (() -> ShooterPollenFly.setMotorVelocity(800)), // stopy stop flyy fly
                 instant (() -> intakeb.setMotorPower(0)),
                 waitMs(3000),
                 follow(follower, path1()),
@@ -81,15 +83,17 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
                 follow(follower, path3()),
                 follow(follower, path4()),
                 instant (() -> Intake.setMotorPower(0)),
-                instant (() -> ShooterPollenFly.setMotorVelocity(1475)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1650)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
-                waitMs(1000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(2000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
+                //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
+                //instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                //waitMs(2000),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0.2)), // openy open gatey gate
+                waitMs(1000),
+                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(3000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
                 instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
                 instant (() -> intakeb.setMotorPower(0)),
                 follow(follower, path5()));
