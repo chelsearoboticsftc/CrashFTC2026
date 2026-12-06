@@ -13,10 +13,10 @@ public class ShooterConstantPollen {
     public static final String SERVO_NAMEB = "ServoHood";
     public static final DcMotor.ZeroPowerBehavior ZERO_POWER_BEHAVIOR = DcMotor.ZeroPowerBehavior.BRAKE;
     public static final DcMotorSimple.Direction MOTOR_DIRECTION = DcMotorSimple.Direction.FORWARD;
-    public static final double VELOCITY_P = 1.0;
+    public static final double VELOCITY_P = 4.0;
     public static final double VELOCITY_I = 0.0;
     public static final double VELOCITY_D = 0.0;
-    public static final double VELOCITY_F = 14.5;
+    public static final double VELOCITY_F = 13.5;
     public static double POSITION_P = 5.0;
     public static final List<Pair> LOOKUP_TABLE = List.of(
             // Create list of distance / velocity pairs by calibrating your shooter

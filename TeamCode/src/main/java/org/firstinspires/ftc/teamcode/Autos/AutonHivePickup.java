@@ -51,16 +51,18 @@ public class AutonHivePickup extends OpMode {
     public Command autoRoutine() {
 
         return sequential(
-                instant (() -> ShooterPollenFly.setMotorVelocity(1475)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1600)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
+                waitMs(2500),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0.2)),
+                //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(1000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
-                waitMs(2000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
-                waitMs(5000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
+                instant (() -> intakeb.setMotorPower(1)),
+                waitMs(4000),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                instant (() -> ShooterPollenFly.setMotorVelocity(800)), // stopy stop flyy fly
+                instant (() -> intakeb.setMotorPower(-1)),
+                waitMs(250),
                 instant (() -> intakeb.setMotorPower(0)),
                 waitMs(3000),
                 follow(follower, path1()),
@@ -70,16 +72,17 @@ public class AutonHivePickup extends OpMode {
                 waitMs(1500),
                 follow(follower, path3()),
                 instant (() -> Intake.setMotorPower(0)),
-                instant (() -> ShooterPollenFly.setMotorVelocity(1475)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1600)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
+                waitMs(2500),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(1000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
-                waitMs(2000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
-                waitMs(3000),
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
+                instant (() -> ShooterPollenFly.setGatePollenPos(0.2)), // openy open gatey gate
+                instant (() -> intakeb.setMotorPower(1)),
+                waitMs(4000),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
+                instant (() -> ShooterPollenFly.setMotorVelocity(800)), // stopy stop flyy fly
                 instant (() -> intakeb.setMotorPower(0)),
                 follow(follower, path4()));
 

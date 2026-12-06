@@ -42,16 +42,17 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
 
 
 
-    private final Pose start = poseFactory.of(59.7942, 8.7768, 270);
-    private final Pose path1 = poseFactory.of(6.6759, 23.1668, 270);
-    private final Pose point2Start = poseFactory.of(6.6759, 23.1668, 270);
-    private final Pose point2 = poseFactory.of(6.6591, 11.1011, 270);
-    private final Pose point3Start = poseFactory.of(6.6591, 11.1011, 270);
-    private final Pose point3 = poseFactory.of(63.2398, 7.3843, 270);
-    private final Pose point4Start = poseFactory.of(63.2398, 7.3843, 270);
-    private final Pose point4 = poseFactory.of(63.6537, 133.8378, 90);
-    private final Pose point5Start = poseFactory.of(63.6537, 133.8378, 90);
-    private final Pose point5 = poseFactory.of(10.3209, 120.0308, 90);
+
+    private final Pose start = poseFactory.of(56.8516, 11.4635, 270);
+    private final Pose path1 = poseFactory.of(11.0258, 23.2947, 270);
+    private final Pose point2Start = poseFactory.of(11.0258, 23.2947, 270);
+    private final Pose point2 = poseFactory.of(11.009, 14.0436, 270);
+    private final Pose point3Start = poseFactory.of(11.009, 14.0436, 270);
+    private final Pose point3 = poseFactory.of(64.3912, 13.1415, 270);
+    private final Pose point4Start = poseFactory.of(64.3912, 13.1415, 270);
+    private final Pose point4 = poseFactory.of(65.7007, 134.2216, 90);
+    private final Pose point5Start = poseFactory.of(65.7007, 134.2216, 90);
+    private final Pose point5 = poseFactory.of(15.5664, 119.1352, 90);
     private final Pose point5Control1 = poseFactory.of(43.4097, 90.3346, 0);
 
 
@@ -62,30 +63,33 @@ public class AutonHivePickupButTwoTipsEPICVERSION extends OpMode {
     public Command autoRoutine() {
 
         return sequential(
-                instant (() -> ShooterPollenFly.setMotorVelocity(1650)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1580)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
-                waitMs(2000),
+                waitMs(2500),
                 instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
                 //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 waitMs(1000),
                 instant (() -> ShooterPollenFly.setGatePollenPos(0.2)), // openy open gatey gate
                 instant (() -> intakeb.setMotorPower(1)),
-                waitMs(5000),
+                waitMs(4000),
                 instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
                 instant (() -> ShooterPollenFly.setMotorVelocity(800)), // stopy stop flyy fly
-                instant (() -> intakeb.setMotorPower(0)),
+                instant (() -> intakeb.setMotorPower(-1)),
+                waitMs(250),
+                instant(() -> intakeb.setMotorPower(0)),
                 waitMs(3000),
                 follow(follower, path1()),
                 instant (() ->  intakeb.setMotorPower(1)),
                 instant (() -> Intake.setMotorPower(1)),
                 follow(follower, path2()),
-                waitMs(1500),
+                waitMs(1250),
+                instant (() -> Intake.setMotorPower(0)),
+                instant (() -> intakeb.setMotorPower(0)),
                 follow(follower, path3()),
                 follow(follower, path4()),
-                instant (() -> Intake.setMotorPower(0)),
-                instant (() -> ShooterPollenFly.setMotorVelocity(1650)), // spinny spin flyy fly
+                instant (() -> ShooterPollenFly.setMotorVelocity(1600)), // spinny spin flyy fly
                 // instant (() -> ShooterPollenFly.setHoodPose(0.8)), // puty put uppy up hoody hood
-                waitMs(2000),
+                waitMs(2500),
                 //instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
                 //instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
                 //waitMs(2000),
