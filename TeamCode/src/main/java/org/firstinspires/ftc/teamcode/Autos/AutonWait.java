@@ -37,9 +37,15 @@ public class AutonWait extends OpMode {
 
 
 
-    private final Pose start = poseFactory.of(59.7667, 133.1, 90);
-    private final Pose point1 = poseFactory.of(15.5664, 119.1352, 0);
-    private final Pose point1Control1 = poseFactory.of(43.4097, 90.3346, 0);
+    private final Pose start = poseFactory.of(59.2529, 132.6935, 90);
+    private final Pose path1 = poseFactory.of(60.1203, 122.9601, 90);
+    private final Pose point2 = poseFactory.of(52.3398, 121.3844, 90);
+    private final Pose point3 = poseFactory.of(51.9025, 125.8889, 90);
+    private final Pose point4 = poseFactory.of(32.5583, 123.614, 90);
+    private final Pose point5 = poseFactory.of(13.2154, 116.4497, 0);
+
+
+
 
 
 //    private ShooterPollen ShooterPollenFly;
@@ -49,7 +55,7 @@ public class AutonWait extends OpMode {
 
         return sequential(
                 instant (() -> ShooterPollenFly.setGatePollenPos(0)),
-                waitMs(12000),
+                waitMs(8000),
                 instant (() -> ShooterPollenFly.setMotorVelocity(1580)),
                 waitMs(5000),
                 instant (() -> intakeb.setMotorPower(1)),
@@ -60,16 +66,39 @@ public class AutonWait extends OpMode {
                 instant (() -> intakeb.setMotorPower(-1)),
                 waitMs(250),
                 instant(() -> intakeb.setMotorPower(0)),
-                follow(follower, path1()));
+                follow(follower, path1()),
+                follow(follower, path2()),
+                follow(follower, path3()),
+                follow(follower, path4()),
+                follow(follower, path5()));
+
+
+
+
 
     }
 
 
 
     public Path path1() {
-        return Paths.curve(start, point1Control1, point1).linear(start, point1);
+        return Paths.line(start, path1).constant(path1);
     }
 
+    public Path path2() {
+        return Paths.line(path1, point2).constant(point2);
+    }
+
+    public Path path3() {
+        return Paths.line(point2, point3).constant(point3);
+    }
+
+    public Path path4() {
+        return Paths.line(point3, point4).constant(point4);
+    }
+
+    public Path path5() {
+        return Paths.line(point4, point5).constant(point5);
+    }
 
 
 //    private Intake intake;
