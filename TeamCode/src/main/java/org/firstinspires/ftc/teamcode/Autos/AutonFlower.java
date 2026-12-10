@@ -4,6 +4,7 @@ import com.pedropathing.api.Paths;
 import com.pedropathing.ivy.Command;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.pedropathing.paths.Path;
 import org.firstinspires.ftc.teamcode.OpModeStorage;
@@ -19,6 +20,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 
 @Autonomous
+@Disabled
 public class AutonFlower extends OpMode {
     private Follower follower;
     private ShooterPollen ShooterPollenFly;

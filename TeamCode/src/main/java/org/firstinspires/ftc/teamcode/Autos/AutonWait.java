@@ -23,7 +23,7 @@ import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
 
 
 @Autonomous
-public class AutonCool extends OpMode {
+public class AutonWait extends OpMode {
     private ShooterPollen ShooterPollenFly;
     private IntakeB intakeb;
     private Follower follower;
@@ -37,9 +37,9 @@ public class AutonCool extends OpMode {
 
 
 
-    private final Pose start = poseFactory.of(107.3328, 9.3391, 300);
-    private final Pose path1 = poseFactory.of(107.7792, 22.3856, 180);
-    private final Pose point2 = poseFactory.of(127.4552, 21.9705, 178.7914);
+    private final Pose start = poseFactory.of(59.7667, 133.1, 90);
+    private final Pose point1 = poseFactory.of(15.5664, 119.1352, 0);
+    private final Pose point1Control1 = poseFactory.of(43.4097, 90.3346, 0);
 
 
 //    private ShooterPollen ShooterPollenFly;
@@ -48,43 +48,26 @@ public class AutonCool extends OpMode {
     public Command autoRoutine() {
 
         return sequential(
-                waitMs(15000),
-                instant (() -> ShooterPollenFly.setMotorVelocity(1400)), // spinny spin fly flyy
-                //instant (() -> ShooterPollenFly.setHoodPose(0.79)), // puty put uppy up hoody hood
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // gatey gate
-                waitMs(2000),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                instant (() -> intakeb.setMotorPower(1)), // runny run intakey take
-                waitMs(800),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
-                waitMs(300),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                waitMs (1800),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
-                waitMs(300),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                waitMs (1800),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.5)), // openy open gatey gate
-                waitMs(400),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                waitMs (2000),//stop stopy wait waity
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)),
+                waitMs(12000),
+                instant (() -> ShooterPollenFly.setMotorVelocity(1580)),
+                waitMs(5000),
+                instant (() -> intakeb.setMotorPower(1)),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0.2)), // openy open gatey gate
+                waitMs(4500),
+                instant (() -> ShooterPollenFly.setGatePollenPos(0)), // closey close gatey gate
                 instant (() -> ShooterPollenFly.setMotorVelocity(0)), // stopy stop flyy fly
-                instant (() -> intakeb.setMotorPower(0)),
-                waitMs(1500),//stop stopy wait waity
-                instant (() -> ShooterPollenFly.setGatePollenPos(0.8)), // closey close gatey gate
-                follow(follower, path1()),
-                follow(follower, path2()));
-
+                instant (() -> intakeb.setMotorPower(-1)),
+                waitMs(250),
+                instant(() -> intakeb.setMotorPower(0)),
+                follow(follower, path1()));
 
     }
+
 
 
     public Path path1() {
-        return Paths.line(start, path1).linear(start, path1);
-    }
-
-    public Path path2() {
-        return Paths.line(path1, point2).reverseTangent();
+        return Paths.curve(start, point1Control1, point1).linear(start, point1);
     }
 
 
