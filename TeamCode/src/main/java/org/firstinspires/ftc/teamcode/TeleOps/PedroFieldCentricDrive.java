@@ -91,13 +91,11 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.aWasPressed()) {
             intake.setMotorPower(1);
             intakeb.setMotorPower(1);
-            intake.IntakeControl(1);
         }
 
         if (gamepad2.aWasReleased()) {
             intake.setMotorPower(0);
             intakeb.setMotorPower(0);
-            intake.IntakeControl(0);
         }
 
        // takey outy stuff
@@ -105,14 +103,12 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.bWasPressed()) {
             intakeb.setMotorPower(-1);
             intake.setMotorPower(-1);
-            intake.IntakeControl(1);
         }
 
 
         if (gamepad2.bWasReleased()) {
             intakeb.setMotorPower(0);
             intake.setMotorPower(0);
-            intake.IntakeControl(.8);
         }
 
         // Shooter stuff
@@ -120,22 +116,21 @@ public class PedroFieldCentricDrive extends OpMode {
         if (gamepad2.backWasPressed()) {
             ShooterPollenFly.setMotorVelocity(0);
             ShooterNectarFly.setMotorVelocity(0);
-
         }
 
 
         if (gamepad2.dpad_down) {
-          ShooterPollenFly.setHoodPose(1);
+          intake.IntakeControl(0);
         }
         if (gamepad2.dpad_up) {
-            ShooterPollenFly.setHoodPose(0.8);
+          intake.IntakeControl(0.75);
         }
-//        if (gamepad2.leftTriggerWasPressed()) {
-//            ShooterNectarFly.setMotorVelocity(1375);
-//        }
-//        if (gamepad2.leftTriggerWasReleased()) {
-//            ShooterNectarFly.setMotorVelocity(800);
-//        }
+        if (gamepad2.leftTriggerWasPressed()) {
+            intake.IntakeControl(0);
+        }
+        if (gamepad2.leftTriggerWasReleased()) {
+           intake.IntakeControl(0.75);
+        }
 
         if (gamepad2.rightBumperWasPressed()) {
             ShooterPollenFly.setGatePollenPos(0.2);

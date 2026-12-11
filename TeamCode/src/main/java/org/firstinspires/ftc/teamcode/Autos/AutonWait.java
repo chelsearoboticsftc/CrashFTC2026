@@ -20,12 +20,14 @@ import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.Subsystems.IntakeB;
 import org.firstinspires.ftc.teamcode.Subsystems.ShooterPollen;
 import org.firstinspires.ftc.teamcode.pedro.PedroConstants;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 
 
 @Autonomous
 public class AutonWait extends OpMode {
     private ShooterPollen ShooterPollenFly;
     private IntakeB intakeb;
+    private Intake intake;
     private Follower follower;
 
 
@@ -40,10 +42,9 @@ public class AutonWait extends OpMode {
     private final Pose start = poseFactory.of(59.2529, 132.6935, 90);
     private final Pose path1 = poseFactory.of(60.1203, 122.9601, 90);
     private final Pose point2 = poseFactory.of(52.3398, 121.3844, 90);
-    private final Pose point3 = poseFactory.of(51.9025, 125.8889, 90);
+    private final Pose point3 = poseFactory.of(51.9025, 127, 90);
     private final Pose point4 = poseFactory.of(32.5583, 123.614, 90);
     private final Pose point5 = poseFactory.of(13.2154, 116.4497, 0);
-
 
 
 
@@ -67,10 +68,14 @@ public class AutonWait extends OpMode {
                 waitMs(250),
                 instant(() -> intakeb.setMotorPower(0)),
                 follow(follower, path1()),
+                instant (() -> intake.IntakeControl(0)),
                 follow(follower, path2()),
                 follow(follower, path3()),
+                instant (() -> intake.setMotorPower(1)),
+                waitMs(3000),
                 follow(follower, path4()),
-                follow(follower, path5()));
+                follow(follower, path5()),
+                instant (() -> intake.IntakeControl(0.7)));
 
 
 
@@ -114,6 +119,7 @@ public class AutonWait extends OpMode {
         follower.setPose(start);//sets the starting point of your Robot
         follower.update();
         intakeb = new IntakeB(hardwareMap);
+        intake = new Intake(hardwareMap);
         ShooterPollenFly = new ShooterPollen(hardwareMap);
     }
     @Override
