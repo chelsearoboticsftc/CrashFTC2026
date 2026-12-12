@@ -141,7 +141,7 @@ public class PedroFieldCentricDrive extends OpMode {
         }
 
         if (gamepad2.rightTriggerWasPressed()) {
-            ShooterPollenFly.setMotorVelocity(1600);
+            ShooterPollenFly.setMotorVelocity(1580);
         }
 
         if (gamepad2.rightTriggerWasReleased()) {

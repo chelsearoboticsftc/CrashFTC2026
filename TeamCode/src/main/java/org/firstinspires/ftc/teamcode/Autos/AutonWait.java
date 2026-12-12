@@ -56,7 +56,7 @@ public class AutonWait extends OpMode {
 
         return sequential(
                 instant (() -> ShooterPollenFly.setGatePollenPos(0)),
-                waitMs(8000),
+//                waitMs(8000),
                 instant (() -> ShooterPollenFly.setMotorVelocity(1580)),
                 waitMs(5000),
                 instant (() -> intakeb.setMotorPower(1)),
